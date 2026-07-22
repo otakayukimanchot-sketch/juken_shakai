@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Noto Serif JP", serif;
+  --font-mono: "Space Grotesk", monospace;
+}
+
+body {
+  @apply bg-[#FAFAFA] dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased;
+}

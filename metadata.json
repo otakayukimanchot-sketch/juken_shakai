@@ -1,0 +1,6 @@
+{
+  "name": "中学受験・高校受験 社会科 一問一答＆時事問題",
+  "description": "中学受験・高校受験に対応した社会科の一問一答学習サイト。実際の過去問をベースにした4択問題と、AIが自動更新する最新の時事問題で合格をサポートします。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
