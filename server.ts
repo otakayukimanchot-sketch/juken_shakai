@@ -338,7 +338,7 @@ app.post("/api/news/update", async (req, res) => {
     try {
       // First attempt: with Google Search Grounding
       const response = await ai.models.generateContent({
-        model: "gemini-3.6-flash",
+        model: "gemini-2.5-flash",
         contents: prompt,
         config: {
           tools: [{ googleSearch: {} }]
@@ -346,13 +346,16 @@ app.post("/api/news/update", async (req, res) => {
       });
       responseText = response.text || "";
     } catch (apiErr: any) {
-      console.warn("Primary Gemini call with search failed, trying fallback without search tool:", apiErr);
-      // Fallback attempt: without search grounding tool
-      const responseFallback = await ai.models.generateContent({
-        model: "gemini-3.6-flash",
-        contents: prompt
-      });
-      responseText = responseFallback.text || "";
+      console.warn("Primary Gemini search call failed/rate limited, attempting fallback without search grounding...");
+      try {
+        const responseFallback = await ai.models.generateContent({
+          model: "gemini-2.5-flash",
+          contents: prompt
+        });
+        responseText = responseFallback.text || "";
+      } catch (fallbackErr: any) {
+        console.warn("Fallback Gemini call also unavailable:", fallbackErr?.message || fallbackErr);
+      }
     }
 
     if (!responseText) {
