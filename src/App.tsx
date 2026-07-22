@@ -310,8 +310,14 @@ export default function App() {
       });
       if (res.ok) {
         const resData = await res.json();
-        setNews(resData.data);
-        setAdminSuccessMsg("✨ AI時事問題ニュースの更新が完了しました！最新の重要トピックが反映されました。");
+        if (resData.data) {
+          setNews(resData.data);
+        }
+        if (resData.warning) {
+          setAdminSuccessMsg(`✨ 時事問題ニュースを読み込みました。（${resData.warning}）`);
+        } else {
+          setAdminSuccessMsg("✨ AI時事問題ニュースの自動生成が完了しました！最新の重要トピックが反映されました。");
+        }
       } else {
         const err = await res.json();
         setAdminError(err.error || "更新に失敗しました。");
